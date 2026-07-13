@@ -1,75 +1,122 @@
-# 🛡️ AI Smart Surveillance System
+# AI Smart Surveillance System
 
-## 📌 Project Overview
-
-AI Smart Surveillance System is a real-time computer vision application developed using **YOLOv8** and **OpenCV**. It detects and tracks people through a live camera feed, monitors occupancy, counts entries and exits, identifies suspicious close-proximity behaviour, and provides instant visual alerts.
+> **An AI-powered real-time surveillance solution for intelligent person detection, occupancy analytics, and suspicious activity monitoring using YOLOv8 and OpenCV.**
 
 ---
 
-## 🎯 Problem Statement
+## Overview
 
-Traditional CCTV systems require continuous human monitoring, making it difficult to detect suspicious activities in real time. This project automates surveillance using Artificial Intelligence to improve security and monitoring.
+AI Smart Surveillance System is a computer vision-based surveillance platform designed to automate real-time monitoring using deep learning.
 
----
+The system detects and tracks individuals from a live video stream, performs entry and exit analytics, estimates occupancy, and identifies suspicious interactions based on spatial proximity.
 
-## 🎯 Objectives
-
-- Detect people in real time
-- Track each individual using unique IDs
-- Count Entry and Exit
-- Monitor Live Occupancy
-- Detect Suspicious Behaviour
-- Generate Instant Alerts
-- Provide Real-time Monitoring Dashboard
+The solution aims to reduce manual surveillance effort while improving situational awareness and enabling faster security response.
 
 ---
 
-## ✨ Features
+## Problem Statement
 
-- ✅ Real-time Person Detection
-- ✅ YOLOv8 Object Tracking
-- ✅ Entry & Exit Counting
-- ✅ Live Occupancy Monitoring
-- ✅ Suspicious Behaviour Detection
-- ✅ Real-time Alert Display
-- ✅ Last Seen Tracking
-- ✅ Smart Surveillance Dashboard
+Traditional CCTV surveillance requires continuous human monitoring, making it difficult to identify suspicious activities promptly and accurately.
+
+This project addresses these limitations by integrating artificial intelligence into surveillance workflows, enabling automated monitoring, occupancy analysis, and intelligent event detection.
 
 ---
 
-## 🛠️ Technologies Used
+## Key Features
 
-- Python
-- OpenCV
-- YOLOv8
-- Ultralytics
-- NumPy
+- Real-Time Person Detection
+- Multi-Object Tracking using YOLOv8
+- Entry and Exit Counting
+- Live Occupancy Estimation
+- Distance-Based Suspicious Activity Detection
+- Last-Seen Position Tracking
+- Visual Alert Generation
+- Real-Time Monitoring Dashboard
 
 ---
 
-## 📂 Project Structure
+## Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Language | Python |
+| Computer Vision | OpenCV |
+| Deep Learning | YOLOv8 |
+| Framework | Ultralytics |
+| Numerical Computing | NumPy |
+
+---
+
+## System Workflow
+
+```text
+Live Camera
+      │
+      ▼
+OpenCV Video Capture
+      │
+      ▼
+YOLOv8 Person Detection
+      │
+      ▼
+Object Tracking
+      │
+      ├───────────────┐
+      ▼               ▼
+Entry/Exit Count   Occupancy Analytics
+      │               │
+      └──────┬────────┘
+             ▼
+Suspicious Activity Detection
+             │
+             ▼
+Alert Generation
+             │
+             ▼
+Live Surveillance Dashboard
+```
+
+---
+
+## Project Structure
 
 ```
 AI-Smart-Surveillance-System
 │
+├── assets/
+│   ├── detection.png
+│   ├── suspicious.png
+│   └── alert.png
+│
 ├── detect.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
-└── assets
+└── .gitignore
 ```
 
 ---
 
-## ⚙️ Installation
+## Installation
 
-Install the required packages
+Clone the repository
+
+```bash
+git clone https://github.com/lekha359/AI-Smart-Surveillance-System.git
+```
+
+Navigate into the project directory
+
+```bash
+cd AI-Smart-Surveillance-System
+```
+
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the project
+Run the application
 
 ```bash
 python detect.py
@@ -77,38 +124,55 @@ python detect.py
 
 ---
 
-## 📈 Output
+## Results
 
-The system provides
+### Person Detection
 
-- Person Detection
-- Tracking IDs
-- Entry Count
-- Exit Count
-- Occupancy Count
-- Suspicious Activity Detection
-- Live Alert System
+![Detection](assets/detection.png)
+
+### Suspicious Activity Detection
+
+![Suspicious](assets/suspicious.png)
+
+### Alert Generation
+
+![Alert](assets/alert.png)
 
 ---
 
-## 🚀 Future Scope
+## Applications
 
-- Email Alerts
+- Smart Surveillance
+- Campus Security
+- Corporate Offices
+- Retail Stores
+- Shopping Malls
+- Airports
+- Railway Stations
+- Public Infrastructure
+
+---
+
+## Future Enhancements
+
 - Face Recognition
 - Weapon Detection
-- Fire Detection
-- Cloud Monitoring
-- Mobile Notifications
+- Fire and Smoke Detection
+- Multi-Camera Integration
+- Cloud-Based Monitoring
+- Mobile Alert System
+- Automated Incident Logging
 
 ---
 
-## 👩‍💻 Team
+## Author
 
-HackZen 2026 Team
+**Lekha**
+
+Developed as part of the **HackZen 2026** Hackathon.
 
 ---
 
-## ⭐ Thank You
+## License
 
-Developed as part of **HackZen 2026 Open Challenge**.
-Updated professional README
+This project is intended for academic and research purposes.
