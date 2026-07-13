@@ -3,29 +3,34 @@ from ultralytics import YOLO
 import time
 import winsound
 
-# Load model
+# Load YOLO model
 model = YOLO("yolov8n.pt")
 
-# Camera
-cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+# Start camera
+cap = cv2.VideoCapture(0)
+
+# Set HD resolution
+cap.set(3, 1280)
+cap.set(4, 720)
 
 if not cap.isOpened():
     print("Camera not opening")
     exit()
 
+# Create FULL SCREEN window
+cv2.namedWindow("AI Surveillance", cv2.WINDOW_NORMAL)
+cv2.setWindowProperty("AI Surveillance", cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+
 # Line position
-line_y = 250
+line_y = 350
 
 # Counters
 in_count = 0
 out_count = 0
 
-# Tracking memory
+# Tracking
 track_history = {}
 last_seen = {}
-
-# Siren state (IMPORTANT to avoid repeat triggering)
-alarm_on = False
 
 while True:
     ret, frame = cap.read()
@@ -34,15 +39,17 @@ while True:
         print("Frame error")
         break
 
-    frame = cv2.resize(frame, (640, 480))
+    # Get frame size dynamically
+    h, w, _ = frame.shape
 
+    # Time
     current_time = time.strftime("%H:%M:%S")
 
     # YOLO tracking
     results = model.track(frame, persist=True)
 
-    # Draw line
-    cv2.line(frame, (0, line_y), (640, line_y), (255, 0, 0), 3)
+    # Draw entry/exit line (FULL WIDTH)
+    cv2.line(frame, (0, line_y), (w, line_y), (255, 0, 0), 3)
 
     people = []
     suspicious_ids = set()
@@ -65,7 +72,7 @@ while True:
 
             people.append((track_id, cx, cy))
 
-            # IN / OUT
+            # -------- IN / OUT COUNT --------
             if track_id not in track_history:
                 track_history[track_id] = cy
 
@@ -78,6 +85,7 @@ while True:
 
             track_history[track_id] = cy
 
+            # Save last seen
             last_seen[track_id] = (cx, cy)
 
         # -------- SUSPICIOUS DETECTION --------
@@ -101,7 +109,7 @@ while True:
 
             x1, y1, x2, y2 = map(int, box)
 
-            # RED for suspicious
+            # RED if suspicious, else GREEN
             if track_id in suspicious_ids:
                 color = (0, 0, 255)
             else:
@@ -120,19 +128,17 @@ while True:
 
     # -------- ALERT SYSTEM --------
     if len(suspicious_ids) > 0:
-
         cv2.putText(frame, "ALERT: Suspicious Activity!",
-                    (60, 200),
+                    (w//4, h//2),
                     cv2.FONT_HERSHEY_SIMPLEX,
-                    1, (0, 0, 255), 4)
+                    1.2, (0, 0, 255), 4)
 
-        # START SIREN ONLY ONCE
-        if not alarm_on:
-            winsound.PlaySound("alarm.wav",
-                               winsound.SND_ASYNC | winsound.SND_LOOP)
-            alarm_on = True
+        # Sound alert
+        for _ in range(2):
+            winsound.Beep(1200, 200)
+            winsound.Beep(800, 200)
 
-        # LAST SEEN
+        # Last seen display
         for pid in suspicious_ids:
             if pid in last_seen:
                 x, y = last_seen[pid]
@@ -141,13 +147,7 @@ while True:
                             cv2.FONT_HERSHEY_SIMPLEX,
                             0.5, (255, 255, 0), 2)
 
-    else:
-        # STOP SIREN WHEN SAFE
-        if alarm_on:
-            winsound.PlaySound(None, winsound.SND_PURGE)
-            alarm_on = False
-
-    # -------- DISPLAY --------
+    # -------- DISPLAY INFO --------
     cv2.putText(frame, f"IN: {in_count}", (20, 50),
                 cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 3)
 
@@ -158,14 +158,23 @@ while True:
     cv2.putText(frame, f"Inside: {total_inside}", (20, 150),
                 cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 0), 3)
 
-    cv2.putText(frame, "Smart Surveillance System",
-                (100, 30),
+    # Title
+    cv2.putText(frame, "SMART AI SURVEILLANCE SYSTEM",
+                (w//2 - 300, 40),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.7, (255, 255, 255), 2)
+                1, (255, 255, 255), 2)
 
-    cv2.putText(frame, current_time, (500, 30),
+    # Time (top-right)
+    cv2.putText(frame, current_time,
+                (w - 150, 40),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.7, (255, 255, 255), 2)
+                0.8, (255, 255, 255), 2)
+
+    # Footer
+    cv2.putText(frame, "HACKZEN 2026",
+                (w//2 - 100, h - 20),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8, (200, 200, 200), 2)
 
     cv2.imshow("AI Surveillance", frame)
 
